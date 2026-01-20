@@ -1,0 +1,256 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@layer base {
+  :root {
+    /* UTM Brand Colors - Deep Maroon & Gold */
+    --background: 30 20% 98%;
+    --foreground: 345 40% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 345 40% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 345 40% 15%;
+
+    /* UTM Maroon */
+    --primary: 342 61% 30%;
+    --primary-foreground: 30 30% 98%;
+
+    /* Warm neutral */
+    --secondary: 30 15% 94%;
+    --secondary-foreground: 345 40% 20%;
+
+    --muted: 30 10% 92%;
+    --muted-foreground: 345 15% 45%;
+
+    /* Gold accent */
+    --accent: 40 60% 55%;
+    --accent-foreground: 345 60% 15%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success green */
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning amber */
+    --warning: 38 92% 50%;
+    --warning-foreground: 345 60% 15%;
+
+    --border: 30 15% 88%;
+    --input: 30 15% 88%;
+    --ring: 342 61% 30%;
+
+    --radius: 0.75rem;
+
+    /* Custom gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(342 61% 28%) 0%, hsl(342 65% 22%) 50%, hsl(345 55% 18%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(40 60% 55%) 0%, hsl(35 65% 50%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(30 20% 98%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(30 20% 99%) 0%, hsl(30 15% 96%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(345 40% 15% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(345 40% 15% / 0.08), 0 2px 4px -2px hsl(345 40% 15% / 0.05);
+    --shadow-lg: 0 10px 15px -3px hsl(345 40% 15% / 0.1), 0 4px 6px -4px hsl(345 40% 15% / 0.05);
+    --shadow-xl: 0 20px 25px -5px hsl(345 40% 15% / 0.1), 0 8px 10px -6px hsl(345 40% 15% / 0.05);
+    --shadow-glow: 0 0 20px hsl(342 61% 30% / 0.15);
+    --shadow-gold: 0 4px 14px hsl(40 60% 55% / 0.25);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 345 30% 8%;
+    --foreground: 30 20% 95%;
+
+    --card: 345 25% 12%;
+    --card-foreground: 30 20% 95%;
+
+    --popover: 345 25% 12%;
+    --popover-foreground: 30 20% 95%;
+
+    --primary: 40 60% 55%;
+    --primary-foreground: 345 60% 10%;
+
+    --secondary: 345 20% 18%;
+    --secondary-foreground: 30 20% 90%;
+
+    --muted: 345 15% 20%;
+    --muted-foreground: 30 15% 60%;
+
+    --accent: 342 55% 45%;
+    --accent-foreground: 30 20% 95%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 60% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 85% 45%;
+    --warning-foreground: 345 60% 10%;
+
+    --border: 345 20% 20%;
+    --input: 345 20% 20%;
+    --ring: 40 60% 55%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(345 30% 12%) 0%, hsl(345 35% 8%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(40 55% 50%) 0%, hsl(35 60% 45%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(345 25% 14%) 0%, hsl(345 25% 10%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(345 25% 10%) 0%, hsl(345 30% 8%) 100%);
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-md border border-border/50;
+    box-shadow: var(--shadow-md);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-gold {
+    background: var(--gradient-gold);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-gold);
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.5s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out forwards;
+  }
+
+  .animate-pulse-soft {
+    animation: pulseSoft 2s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { 
+      opacity: 0; 
+      transform: translateY(20px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+
+  @keyframes slideInRight {
+    from { 
+      opacity: 0; 
+      transform: translateX(20px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateX(0); 
+    }
+  }
+
+  @keyframes scaleIn {
+    from { 
+      opacity: 0; 
+      transform: scale(0.95); 
+    }
+    to { 
+      opacity: 1; 
+      transform: scale(1); 
+    }
+  }
+
+  @keyframes pulseSoft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+}
